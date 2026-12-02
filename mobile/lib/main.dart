@@ -1,8 +1,10 @@
-
 import 'package:flutter/material.dart';
+import 'config/api_config.dart';
 import 'screens/dashboard_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ApiConfig.load(); // Saved Server/Device load karo
   runApp(const AquaGrowApp());
 }
 

@@ -4,8 +4,21 @@ import 'package:http/http.dart' as http;
 import '../config/api_config.dart';
 
 class ApiService {
-  static final String _baseUrl = ApiConfig.baseUrl;
-  static final String _deviceId = ApiConfig.deviceId;
+static String get _baseUrl => ApiConfig.baseUrl;
+static String get _deviceId => ApiConfig.deviceId;
+
+
+  // GET: Fetch all available devices for dropdown
+  static Future<List<Map<String, dynamic>>> getDevices() async {
+    final url = Uri.parse('$_baseUrl/devices');
+    final response = await http.get(url).timeout(ApiConfig.timeout);
+    final Map<String, dynamic> result = jsonDecode(response.body) as Map<String, dynamic>;
+    if (response.statusCode >= 200 && response.statusCode < 300 && result['success'] == true) {
+      final data = result['data'];
+      if (data is List) return data.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+    }
+    throw Exception(result['message'] ?? 'Failed to fetch devices');
+  }
 
   // GET: Fetch dashboard data
   static Future<Map<String, dynamic>> getDashboard() async {
