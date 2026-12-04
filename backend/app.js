@@ -9,6 +9,7 @@ const sensorRoutes = require("./routes/sensorRoutes");
 const pumpRoutes = require("./routes/pumpRoutes");
 const irrigationSettingsRoutes = require("./routes/irrigationSettingsRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 
 const app = express();
 
@@ -48,6 +49,7 @@ app.use("/api/v1/devices", sensorRoutes);
 app.use("/api/v1/devices", pumpRoutes);
 app.use("/api/v1/devices", irrigationSettingsRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
+app.use("/api/v1/notifications", notificationRoutes);
 
 // Health check
 app.get("/api/v1/health", (req, res) => {

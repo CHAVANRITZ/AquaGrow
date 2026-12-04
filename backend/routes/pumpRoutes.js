@@ -14,7 +14,7 @@ router.post("/:deviceId/pump", controlPump);
 // Get current pump status
 router.get("/:deviceId/pump", getPumpStatus);
 
-// Get pump activity history
+// Get pump activity historyA
 router.get("/:deviceId/pump/history", getPumpHistory);
 
 module.exports = router;

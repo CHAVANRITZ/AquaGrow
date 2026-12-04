@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'config/api_config.dart';
 import 'screens/dashboard_screen.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await ApiConfig.load(); // Saved Server/Device load karo
+  await ApiConfig.load();
+  await NotificationService.init(); // <-- YE ADD KAR
   runApp(const AquaGrowApp());
 }
 

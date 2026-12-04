@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "334784419590",
+    "project_id": "aquagrow-dfaf0",
+    "storage_bucket": "aquagrow-dfaf0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:334784419590:android:6cbb2583229a6378a2f087",
+        "android_client_info": {
+          "package_name": "com.example.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKl2llR_6K3G1wCFDWddad3YvXZbGWOkI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
